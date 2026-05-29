@@ -1,0 +1,1337 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>上海出版印刷高等专科学校 | 校园展示平台</title>
+    <style>
+        /* ==================== CSS变量与全局重置 ==================== */
+        :root {
+            --primary: #1a3c6e;
+            --primary-light: #2c5aa0;
+            --accent: #c49b2a;
+            --accent-light: #e0b84c;
+            --bg-light: #f6f3ee;
+            --bg-white: #ffffff;
+            --text-dark: #2c2c2c;
+            --text-medium: #555;
+            --text-light: #777;
+            --gray-border: #e0ddd6;
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.10);
+            --shadow-lg: 0 14px 40px rgba(0, 0, 0, 0.14);
+            --radius-sm: 8px;
+            --radius-md: 14px;
+            --radius-lg: 20px;
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --font-serif: "Noto Serif SC", "STSong", "Songti SC", "SimSun", "KaiTi", serif;
+            --font-sans: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", "Helvetica Neue", sans-serif;
+            --max-width: 1260px;
+            --nav-height: 72px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: var(--nav-height);
+        }
+
+        body {
+            font-family: var(--font-sans);
+            color: var(--text-dark);
+            background: var(--bg-white);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+        }
+
+        /* ==================== 顶部导航栏 ==================== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            height: var(--nav-height);
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid transparent;
+            transition: all var(--transition);
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar.scrolled {
+            background: rgba(255, 255, 255, 0.98);
+            border-bottom-color: var(--gray-border);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .nav-inner {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            width: 100%;
+            padding: 0 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 1.22rem;
+            letter-spacing: 0.02em;
+            white-space: nowrap;
+            font-family: var(--font-serif);
+        }
+
+        .nav-logo .logo-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-medium);
+            font-size: 0.96rem;
+            font-weight: 500;
+            padding: 10px 18px;
+            border-radius: 24px;
+            transition: all var(--transition);
+            position: relative;
+            letter-spacing: 0.02em;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--primary);
+            background: rgba(26, 60, 110, 0.06);
+        }
+
+        /* 移动端汉堡菜单 */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 8px;
+            z-index: 1001;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 26px;
+            height: 2.5px;
+            background: var(--primary);
+            border-radius: 3px;
+            transition: all var(--transition);
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        /* ==================== Hero 轮播区域 ==================== */
+        .hero {
+            margin-top: var(--nav-height);
+            position: relative;
+            width: 100%;
+            height: 580px;
+            overflow: hidden;
+            background: #1a1a2e;
+        }
+
+        .hero-slides {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+            will-change: transform;
+        }
+
+        .hero-slide {
+            min-width: 100%;
+            height: 100%;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .hero-slide .slide-bg {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            filter: brightness(0.45);
+            z-index: 0;
+        }
+
+        /* 各轮播图背景 —— 贴合出版印刷主题 */
+        .slide-bg-1 {
+            background: linear-gradient(160deg, #1a3c6e 0%, #0d2240 40%, #1a3c6e 100%);
+            background-image: url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=1600&q=80'), linear-gradient(160deg, #1a3c6e 0%, #0d2240 40%, #1a3c6e 100%);
+            background-blend-mode: overlay;
+            background-size: cover;
+            background-position: center;
+        }
+        .slide-bg-2 {
+            background: linear-gradient(160deg, #3e2723 0%, #1e1410 50%, #3e2723 100%);
+            background-image: url('https://images.unsplash.com/photo-1532153975070-2e9ab71f1b14?w=1600&q=80'), linear-gradient(160deg, #3e2723 0%, #1e1410 50%, #3e2723 100%);
+            background-blend-mode: overlay;
+            background-size: cover;
+            background-position: center;
+        }
+        .slide-bg-3 {
+            background: linear-gradient(160deg, #1b3a4b 0%, #0d1f2d 50%, #1b3a4b 100%);
+            background-image: url('https://images.unsplash.com/photo-1524995997946-a1c2e68a7294?w=1600&q=80'), linear-gradient(160deg, #1b3a4b 0%, #0d1f2d 50%, #1b3a4b 100%);
+            background-blend-mode: overlay;
+            background-size: cover;
+            background-position: center;
+        }
+        .slide-bg-4 {
+            background: linear-gradient(160deg, #2c3e50 0%, #1a2a3a 50%, #2c3e50 100%);
+            background-image: url('https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=1600&q=80'), linear-gradient(160deg, #2c3e50 0%, #1a2a3a 50%, #2c3e50 100%);
+            background-blend-mode: overlay;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-slide .slide-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: #fff;
+            max-width: 720px;
+            padding: 0 30px;
+        }
+
+        .hero-slide .slide-content h2 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            margin-bottom: 16px;
+            font-family: var(--font-serif);
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+            line-height: 1.3;
+        }
+
+        .hero-slide .slide-content p {
+            font-size: 1.15rem;
+            opacity: 0.9;
+            line-height: 1.7;
+            text-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
+        }
+
+        /* 轮播指示器 */
+        .hero-dots {
+            position: absolute;
+            bottom: 28px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 5;
+        }
+
+        .hero-dots button {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.7);
+            background: transparent;
+            cursor: pointer;
+            transition: all var(--transition);
+            padding: 0;
+        }
+
+        .hero-dots button.active {
+            background: #fff;
+            border-color: #fff;
+            transform: scale(1.25);
+        }
+
+        /* 轮播箭头 */
+        .hero-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 5;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: #fff;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.4rem;
+            transition: all var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            user-select: none;
+        }
+
+        .hero-arrow:hover {
+            background: rgba(255, 255, 255, 0.3);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+        .hero-arrow.prev {
+            left: 20px;
+        }
+        .hero-arrow.next {
+            right: 20px;
+        }
+
+        /* ==================== 通用区块样式 ==================== */
+        .section {
+            padding: 80px 28px;
+            max-width: var(--max-width);
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 56px;
+        }
+
+        .section-header .section-tag {
+            display: inline-block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            color: var(--accent);
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .section-header h2 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: 0.03em;
+            font-family: var(--font-serif);
+            margin-bottom: 10px;
+        }
+
+        .section-header .divider {
+            width: 60px;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 2px;
+            margin: 14px auto 0;
+        }
+
+        .section-header p {
+            color: var(--text-light);
+            font-size: 1.02rem;
+            margin-top: 12px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* ==================== 校园简介区块 ==================== */
+        .intro-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: center;
+        }
+
+        .intro-image {
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            aspect-ratio: 4/3;
+            background: linear-gradient(135deg, #e8e4db, #d5cfc3);
+            position: relative;
+        }
+
+        .intro-image .placeholder-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .intro-text h3 {
+            font-size: 1.6rem;
+            color: var(--primary);
+            font-family: var(--font-serif);
+            margin-bottom: 18px;
+            letter-spacing: 0.03em;
+        }
+
+        .intro-text p {
+            color: var(--text-medium);
+            font-size: 1.02rem;
+            margin-bottom: 14px;
+            line-height: 1.85;
+        }
+
+        .intro-stats {
+            display: flex;
+            gap: 32px;
+            margin-top: 28px;
+            flex-wrap: wrap;
+        }
+
+        .intro-stat {
+            text-align: center;
+            min-width: 80px;
+        }
+
+        .intro-stat .stat-num {
+            font-size: 2.4rem;
+            font-weight: 700;
+            color: var(--accent);
+            font-family: var(--font-serif);
+            line-height: 1;
+        }
+
+        .intro-stat .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-top: 6px;
+        }
+
+        /* ==================== 校园风光区块 ==================== */
+        .gallery-section {
+            background: var(--bg-light);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: 240px 240px;
+            gap: 16px;
+        }
+
+        .gallery-item {
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            cursor: pointer;
+            transition: all var(--transition);
+            position: relative;
+            background: #ddd;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.06);
+        }
+
+        .gallery-item .caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 16px 18px;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+            color: #fff;
+            font-size: 0.92rem;
+            font-weight: 500;
+            letter-spacing: 0.03em;
+        }
+
+        .gallery-item-large {
+            grid-row: span 2;
+        }
+        .gallery-item-wide {
+            grid-column: span 2;
+        }
+
+        /* ==================== 专业介绍区块 ==================== */
+        .majors-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .major-card {
+            background: #fff;
+            border-radius: var(--radius-md);
+            padding: 36px 28px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--gray-border);
+            transition: all var(--transition);
+            text-align: center;
+            cursor: default;
+        }
+
+        .major-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+            border-color: transparent;
+        }
+
+        .major-card .major-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: rgba(26, 60, 110, 0.06);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 1.8rem;
+            transition: all var(--transition);
+        }
+
+        .major-card:hover .major-icon {
+            background: var(--primary);
+            color: #fff;
+            transform: scale(1.08);
+        }
+
+        .major-card h4 {
+            font-size: 1.18rem;
+            color: var(--primary);
+            margin-bottom: 8px;
+            font-family: var(--font-serif);
+            letter-spacing: 0.03em;
+        }
+
+        .major-card .major-badge {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--accent);
+            background: rgba(196, 155, 42, 0.1);
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin-bottom: 12px;
+            letter-spacing: 0.04em;
+        }
+
+        .major-card p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            line-height: 1.65;
+        }
+
+        /* ==================== 新闻动态区块 ==================== */
+        .news-section {
+            background: var(--bg-light);
+        }
+
+        .news-list {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .news-card {
+            background: #fff;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: all var(--transition);
+            cursor: pointer;
+        }
+
+        .news-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .news-card .news-img {
+            height: 180px;
+            background: #e0ddd6;
+            overflow: hidden;
+        }
+
+        .news-card .news-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .news-card:hover .news-img img {
+            transform: scale(1.05);
+        }
+
+        .news-card .news-body {
+            padding: 20px 22px;
+        }
+
+        .news-card .news-date {
+            font-size: 0.8rem;
+            color: var(--accent);
+            font-weight: 600;
+            letter-spacing: 0.04em;
+        }
+
+        .news-card h5 {
+            font-size: 1.04rem;
+            color: var(--text-dark);
+            margin: 8px 0;
+            line-height: 1.5;
+        }
+
+        .news-card p {
+            font-size: 0.88rem;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* ==================== 页脚 ==================== */
+        .footer {
+            background: #0f2137;
+            color: rgba(255, 255, 255, 0.7);
+            padding: 48px 28px 28px;
+            text-align: center;
+        }
+
+        .footer .footer-logo {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #fff;
+            font-family: var(--font-serif);
+            letter-spacing: 0.04em;
+            margin-bottom: 10px;
+        }
+
+        .footer .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 28px;
+            list-style: none;
+            flex-wrap: wrap;
+            margin: 18px 0 22px;
+        }
+
+        .footer .footer-links a {
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color var(--transition);
+        }
+        .footer .footer-links a:hover {
+            color: var(--accent-light);
+        }
+
+        .footer .copyright {
+            font-size: 0.82rem;
+            color: rgba(255, 255, 255, 0.4);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 20px;
+            margin-top: 8px;
+        }
+
+        /* ==================== 返回顶部按钮 ==================== */
+        .back-to-top {
+            position: fixed;
+            bottom: 32px;
+            right: 32px;
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            font-size: 1.3rem;
+            box-shadow: var(--shadow-md);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            transition: all var(--transition);
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .back-to-top:hover {
+            background: var(--primary-light);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* ==================== 响应式设计 ==================== */
+        @media (max-width: 1024px) {
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+                grid-template-rows: auto;
+            }
+            .gallery-item-large {
+                grid-row: span 1;
+            }
+            .gallery-item-wide {
+                grid-column: span 2;
+            }
+            .majors-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .news-list {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .intro-grid {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+            .hero {
+                height: 440px;
+            }
+            .hero-slide .slide-content h2 {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 260px;
+                height: 100vh;
+                flex-direction: column;
+                background: #fff;
+                padding: 90px 28px 40px;
+                box-shadow: var(--shadow-lg);
+                transition: right var(--transition);
+                gap: 4px;
+                align-items: stretch;
+            }
+            .nav-links.open {
+                right: 0;
+            }
+            .nav-links a {
+                display: block;
+                padding: 12px 16px;
+                border-radius: var(--radius-sm);
+                font-size: 1rem;
+            }
+            .hamburger {
+                display: flex;
+            }
+            .hero {
+                height: 340px;
+            }
+            .hero-slide .slide-content h2 {
+                font-size: 1.5rem;
+            }
+            .hero-slide .slide-content p {
+                font-size: 0.9rem;
+            }
+            .hero-arrow {
+                width: 36px;
+                height: 36px;
+                font-size: 1rem;
+            }
+            .hero-arrow.prev {
+                left: 8px;
+            }
+            .hero-arrow.next {
+                right: 8px;
+            }
+            .majors-grid {
+                grid-template-columns: 1fr;
+            }
+            .news-list {
+                grid-template-columns: 1fr;
+            }
+            .gallery-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .gallery-item-wide {
+                grid-column: span 1;
+            }
+            .section {
+                padding: 56px 18px;
+            }
+            .section-header h2 {
+                font-size: 1.6rem;
+            }
+            .intro-stats {
+                gap: 18px;
+            }
+            .intro-stat .stat-num {
+                font-size: 1.8rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                height: 280px;
+            }
+            .hero-slide .slide-content h2 {
+                font-size: 1.25rem;
+            }
+            .hero-slide .slide-content p {
+                font-size: 0.8rem;
+            }
+            .gallery-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+            .nav-logo {
+                font-size: 0.95rem;
+                gap: 8px;
+            }
+            .nav-logo .logo-icon {
+                width: 34px;
+                height: 34px;
+                font-size: 1.1rem;
+            }
+            .back-to-top {
+                bottom: 20px;
+                right: 16px;
+                width: 38px;
+                height: 38px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== 导航栏 ==================== -->
+    <nav class="navbar" id="navbar" role="navigation" aria-label="主导航">
+        <div class="nav-inner">
+            <a href="#" class="nav-logo" aria-label="上海出版印刷高等专科学校首页">
+                <span class="logo-icon">📘</span>
+                <span>上海出版印刷高等专科学校</span>
+            </a>
+            <button class="hamburger" id="hamburger" aria-label="菜单" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-links" id="navLinks" role="menubar">
+                <li role="none"><a href="#home" role="menuitem" class="active">首页</a></li>
+                <li role="none"><a href="#intro" role="menuitem">学校概况</a></li>
+                <li role="none"><a href="#gallery" role="menuitem">校园风光</a></li>
+                <li role="none"><a href="#majors" role="menuitem">专业介绍</a></li>
+                <li role="none"><a href="#news" role="menuitem">新闻动态</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ==================== Hero 轮播 ==================== -->
+    <section class="hero" id="home" aria-label="首页轮播展示">
+        <div class="hero-slides" id="heroSlides">
+            <!-- 轮播页1：图书馆/书架 -->
+            <div class="hero-slide">
+                <div class="slide-bg slide-bg-1"></div>
+                <div class="slide-content">
+                    <h2>上海出版印刷高等专科学校</h2>
+                    <p>中国第一所出版印刷类高等学府 · 始建于1953年<br>传承印刷文明，创领数字未来</p>
+                </div>
+            </div>
+            <!-- 轮播页2：古老印刷机/活字印刷 -->
+            <div class="hero-slide">
+                <div class="slide-bg slide-bg-2"></div>
+                <div class="slide-content">
+                    <h2>崇德 · 弘文 · 笃行 · 致远</h2>
+                    <p>立足上海、服务全国、面向世界<br>培养高素质技术技能型出版印刷传媒人才</p>
+                </div>
+            </div>
+            <!-- 轮播页3：书籍/阅读 -->
+            <div class="hero-slide">
+                <div class="slide-bg slide-bg-3"></div>
+                <div class="slide-content">
+                    <h2>印刷技术 · 卓越传承</h2>
+                    <p>国家级骨干专业 | 上海市一流专业<br>六十余载深耕，铸就行业翘楚</p>
+                </div>
+            </div>
+            <!-- 轮播页4：书库/知识殿堂 -->
+            <div class="hero-slide">
+                <div class="slide-bg slide-bg-4"></div>
+                <div class="slide-content">
+                    <h2>数字赋能 · 创意未来</h2>
+                    <p>数字媒体艺术 · 出版与发行 · 包装设计<br>在传统与创新的交汇处，培育时代新人</p>
+                </div>
+            </div>
+        </div>
+        <!-- 箭头 -->
+        <button class="hero-arrow prev" id="heroPrev" aria-label="上一张">◀</button>
+        <button class="hero-arrow next" id="heroNext" aria-label="下一张">▶</button>
+        <!-- 指示点 -->
+        <div class="hero-dots" id="heroDots">
+            <button class="active" data-index="0" aria-label="第1张"></button>
+            <button data-index="1" aria-label="第2张"></button>
+            <button data-index="2" aria-label="第3张"></button>
+            <button data-index="3" aria-label="第4张"></button>
+        </div>
+    </section>
+
+    <!-- ==================== 学校概况 ==================== -->
+    <section class="section" id="intro" aria-label="学校概况">
+        <div class="section-header">
+            <span class="section-tag">About SPPC</span>
+            <h2>学校概况</h2>
+            <div class="divider"></div>
+            <p>中国出版印刷教育的摇篮，六十余载薪火相传</p>
+        </div>
+        <div class="intro-grid">
+            <div class="intro-image">
+                <img
+                class="placeholder-img"
+                src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?w=800&q=80"
+                alt="学校图书馆内景——木质书架与丰富藏书"
+                loading="lazy"
+                onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(135deg, #d5cfc3, #c4bfb0)';"
+                >
+            </div>
+            <div class="intro-text">
+                <h3>中国第一所出版印刷类高等学府</h3>
+                <p>上海出版印刷高等专科学校创建于<strong>1953年</strong>，是新中国建立的第一所出版印刷类全日制普通高等专科学校，素有"中国出版印刷教育摇篮"之美誉。学校坐落于上海市杨浦区，紧邻复旦、同济等知名高校，学术氛围浓厚。</p>
+                <p>学校以"<strong>崇德、弘文、笃行、致远</strong>"为校训，坚持"立足上海、依托行业、服务全国、走向世界"的办学定位，致力于培养面向出版、印刷、传媒、设计等领域的高素质技术技能人才。</p>
+                <p>六十余年来，学校累计为国家培养超过<strong>6万余名</strong>专业人才，遍布全国各大出版集团、印刷企业、传媒公司和设计机构，被誉为行业人才的"黄埔军校"。</p>
+                <div class="intro-stats">
+                    <div class="intro-stat">
+                        <span class="stat-num">1953</span>
+                        <span class="stat-label">建校年份</span>
+                    </div>
+                    <div class="intro-stat">
+                        <span class="stat-num">6万+</span>
+                        <span class="stat-label">累计培养人才</span>
+                    </div>
+                    <div class="intro-stat">
+                        <span class="stat-num">30+</span>
+                        <span class="stat-label">开设专业方向</span>
+                    </div>
+                    <div class="intro-stat">
+                        <span class="stat-num">98%</span>
+                        <span class="stat-label">就业率</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 校园风光 ==================== -->
+    <section class="gallery-section" id="gallery" aria-label="校园风光">
+        <div class="section">
+            <div class="section-header">
+                <span class="section-tag">Campus Gallery</span>
+                <h2>校园风光</h2>
+                <div class="divider"></div>
+                <p>在书香与墨韵中感受校园之美</p>
+            </div>
+            <div class="gallery-grid">
+                <!-- 图1：大图——图书馆/书架（出版之源） -->
+                <div class="gallery-item gallery-item-large">
+                    <img
+                    src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=600&q=80"
+                    alt="图书馆书架——知识的殿堂"
+                    loading="lazy"
+                    onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(160deg, #b8c6d4, #8fa3b8)';"
+                    >
+                    <span class="caption">图书馆 · 知识殿堂</span>
+                </div>
+                <!-- 图2：印刷车间/印刷机 -->
+                <div class="gallery-item">
+                    <img
+                    src="https://images.unsplash.com/photo-1585776245991-cf89dd7fc73a?w=600&q=80"
+                    alt="印刷设备实训车间"
+                    loading="lazy"
+                    onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(160deg, #c4d1c0, #9aae94)';"
+                    >
+                    <span class="caption">印刷实训车间</span>
+                </div>
+                <!-- 图3：书籍/出版读物特写 -->
+                <div class="gallery-item">
+                    <img
+                    src="https://images.unsplash.com/photo-1512820790803-83ca734da794?w=600&q=80"
+                    alt="精品出版读物陈列"
+                    loading="lazy"
+                    onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(160deg, #d4c9b8, #b8a68e)';"
+                    >
+                    <span class="caption">精品出版物展示</span>
+                </div>
+                <!-- 图4：宽图——活字/排版工作台 -->
+                <div class="gallery-item gallery-item-wide">
+                    <img
+                    src="https://images.unsplash.com/photo-1532153975070-2e9ab71f1b14?w=1200&q=80"
+                    alt="活字印刷与排版艺术展示"
+                    loading="lazy"
+                    onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(160deg, #bcc9b0, #95a885)';"
+                    >
+                    <span class="caption">印刷文化长廊 · 活字排版艺术</span>
+                </div>
+                <!-- 图5：设计工作室/数字媒体 -->
+                <div class="gallery-item">
+                    <img
+                    src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=600&q=80"
+                    alt="数字设计工作室"
+                    loading="lazy"
+                    onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(160deg, #c0c8d8, #909db5)';"
+                    >
+                    <span class="caption">数字设计工作室</span>
+                </div>
+                <!-- 图6：阅览室/学习空间 -->
+                <div class="gallery-item">
+                    <img
+                    src="https://images.unsplash.com/photo-1524995997946-a1c2e68a7294?w=600&q=80"
+                    alt="阅览室学习空间"
+                    loading="lazy"
+                    onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(160deg, #c8d4c0, #a0b098)';"
+                    >
+                    <span class="caption">阅览室 · 静谧时光</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 专业介绍 ==================== -->
+    <section class="section" id="majors" aria-label="专业介绍">
+        <div class="section-header">
+            <span class="section-tag">Majors</span>
+            <h2>专业介绍</h2>
+            <div class="divider"></div>
+            <p>聚焦出版印刷传媒产业链，打造特色专业集群</p>
+        </div>
+        <div class="majors-grid">
+            <!-- 专业1 -->
+            <div class="major-card">
+                <div class="major-icon">🖨️</div>
+                <span class="major-badge">国家级骨干专业</span>
+                <h4>印刷技术</h4>
+                <p>学校王牌专业，涵盖平版印刷、柔性版印刷、数字印刷等方向，培养掌握现代印刷工艺与技术管理的高素质人才，毕业生深受行业龙头企业青睐。</p>
+            </div>
+            <!-- 专业2 -->
+            <div class="major-card">
+                <div class="major-icon">📚</div>
+                <span class="major-badge">特色专业</span>
+                <h4>出版与发行</h4>
+                <p>面向出版集团、图书发行公司及文化传媒机构，培养具备选题策划、编辑校对、发行营销等能力，熟悉数字出版全流程的复合型人才。</p>
+            </div>
+            <!-- 专业3 -->
+            <div class="major-card">
+                <div class="major-icon">🎨</div>
+                <span class="major-badge">热门专业</span>
+                <h4>数字媒体艺术设计</h4>
+                <p>融合视觉设计、交互设计与动态影像制作，培养面向互联网、新媒体、广告创意行业的数字内容创作人才，就业前景广阔。</p>
+            </div>
+            <!-- 专业4 -->
+            <div class="major-card">
+                <div class="major-icon">📦</div>
+                <span class="major-badge">特色专业</span>
+                <h4>包装策划与设计</h4>
+                <p>围绕包装结构设计、包装装潢、品牌策划等方向，培养具备包装整体解决方案能力的专业设计人才，服务于消费品、电商物流等行业。</p>
+            </div>
+            <!-- 专业5 -->
+            <div class="major-card">
+                <div class="major-icon">🔧</div>
+                <span class="major-badge">紧缺专业</span>
+                <h4>印刷设备应用技术</h4>
+                <p>培养印刷设备操作、维护与智能化管理方面的专业技术人才，满足印刷行业数字化转型对高技能设备工程师的迫切需求。</p>
+            </div>
+            <!-- 专业6 -->
+            <div class="major-card">
+                <div class="major-icon">📱</div>
+                <span class="major-badge">新兴专业</span>
+                <h4>数字图文信息技术</h4>
+                <p>面向数字印刷、可变数据印刷、图文信息处理等领域，培养掌握数字工作流程与色彩管理技术的应用型人才，紧跟行业智能化发展趋势。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 新闻动态 ==================== -->
+    <section class="news-section" id="news" aria-label="新闻动态">
+        <div class="section">
+            <div class="section-header">
+                <span class="section-tag">News</span>
+                <h2>新闻动态</h2>
+                <div class="divider"></div>
+                <p>了解学校最新资讯与校园活动</p>
+            </div>
+            <div class="news-list">
+                <div class="news-card">
+                    <div class="news-img">
+                        <img
+                        src="https://images.unsplash.com/photo-1523050854058-8df90110e1f1?w=600&q=80"
+                        alt="毕业典礼"
+                        loading="lazy"
+                        onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(135deg, #d5d9e0, #bcc2cd)';"
+                        >
+                    </div>
+                    <div class="news-body">
+                        <span class="news-date">2026年5月20日</span>
+                        <h5>2026届毕业典礼暨优秀毕业生表彰大会隆重举行</h5>
+                        <p>校领导与全体师生共同见证了这一庄严而温馨的时刻，为即将踏上新征程的学子送上祝福。</p>
+                    </div>
+                </div>
+                <div class="news-card">
+                    <div class="news-img">
+                        <img
+                        src="https://images.unsplash.com/photo-1503694978374-8a2fa686963a?w=600&q=80"
+                        alt="印刷技术展览"
+                        loading="lazy"
+                        onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(135deg, #ddd8cc, #c5bfb0)';"
+                        >
+                    </div>
+                    <div class="news-body">
+                        <span class="news-date">2026年4月8日</span>
+                        <h5>学校师生作品亮相2026上海国际印刷技术展览会</h5>
+                        <p>我校师生创新成果在展会上广受好评，多项作品获得行业专家与企业代表的高度认可。</p>
+                    </div>
+                </div>
+                <div class="news-card">
+                    <div class="news-img">
+                        <img
+                        src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=600&q=80"
+                        alt="学术交流与学习"
+                        loading="lazy"
+                        onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(135deg, #d0dce8, #a8b8cc)';"
+                        >
+                    </div>
+                    <div class="news-body">
+                        <span class="news-date">2026年3月15日</span>
+                        <h5>2026年度"印苑奖学金"评选结果揭晓</h5>
+                        <p>经严格评审，共有48名品学兼优的学子荣获本年度"印苑奖学金"，彰显学校育人成果。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 页脚 ==================== -->
+    <footer class="footer" role="contentinfo">
+        <div class="footer-logo">上海出版印刷高等专科学校</div>
+        <ul class="footer-links">
+            <li><a href="#home">首页</a></li>
+            <li><a href="#intro">学校概况</a></li>
+            <li><a href="#gallery">校园风光</a></li>
+            <li><a href="#majors">专业介绍</a></li>
+            <li><a href="#news">新闻动态</a></li>
+        </ul>
+        <p class="copyright">© 2026 上海出版印刷高等专科学校 | Shanghai Publishing and Printing College | 沪ICP备XXXXXXXX号</p>
+    </footer>
+
+    <!-- ==================== 返回顶部 ==================== -->
+    <button class="back-to-top" id="backToTop" aria-label="返回顶部">↑</button>
+
+    <!-- ==================== JavaScript ==================== -->
+    <script>
+        (function() {
+            // ========== DOM引用 ==========
+            const navbar = document.getElementById('navbar');
+            const hamburger = document.getElementById('hamburger');
+            const navLinks = document.getElementById('navLinks');
+            const allNavAnchors = navLinks.querySelectorAll('a');
+            const backToTop = document.getElementById('backToTop');
+
+            // ========== 导航栏滚动效果 ==========
+            function updateNavbarScroll() {
+                if (window.scrollY > 60) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+                if (window.scrollY > 600) {
+                    backToTop.classList.add('visible');
+                } else {
+                    backToTop.classList.remove('visible');
+                }
+            }
+            window.addEventListener('scroll', updateNavbarScroll, { passive: true });
+            updateNavbarScroll();
+
+            // ========== 移动端菜单 ==========
+            hamburger.addEventListener('click', function() {
+                const isOpen = navLinks.classList.toggle('open');
+                hamburger.classList.toggle('active');
+                hamburger.setAttribute('aria-expanded', isOpen);
+                document.body.style.overflow = isOpen ? 'hidden' : '';
+            });
+
+            allNavAnchors.forEach(function(anchor) {
+                anchor.addEventListener('click', function() {
+                    navLinks.classList.remove('open');
+                    hamburger.classList.remove('active');
+                    hamburger.setAttribute('aria-expanded', 'false');
+                    document.body.style.overflow = '';
+                });
+            });
+
+            document.addEventListener('click', function(e) {
+                if (navLinks.classList.contains('open') &&
+                    !navLinks.contains(e.target) &&
+                    !hamburger.contains(e.target)) {
+                    navLinks.classList.remove('open');
+                    hamburger.classList.remove('active');
+                    hamburger.setAttribute('aria-expanded', 'false');
+                    document.body.style.overflow = '';
+                }
+            });
+
+            // ========== 导航高亮（滚动监听） ==========
+            const sectionIds = ['home', 'intro', 'gallery', 'majors', 'news'];
+            const navAnchorsMap = {};
+            sectionIds.forEach(function(id) {
+                navAnchorsMap[id] = navLinks.querySelector('a[href="#' + id + '"]');
+            });
+
+            function updateActiveNav() {
+                let currentId = 'home';
+                const scrollPos = window.scrollY + 120;
+                for (let i = sectionIds.length - 1; i >= 0; i--) {
+                    const section = document.getElementById(sectionIds[i]);
+                    if (section && section.offsetTop <= scrollPos) {
+                        currentId = sectionIds[i];
+                        break;
+                    }
+                }
+                Object.keys(navAnchorsMap).forEach(function(id) {
+                    const anchor = navAnchorsMap[id];
+                    if (anchor) {
+                        anchor.classList.toggle('active', id === currentId);
+                    }
+                });
+            }
+            window.addEventListener('scroll', updateActiveNav, { passive: true });
+            updateActiveNav();
+
+            // ========== 图片轮播 ==========
+            const heroSlides = document.getElementById('heroSlides');
+            const heroDots = document.getElementById('heroDots');
+            const heroPrev = document.getElementById('heroPrev');
+            const heroNext = document.getElementById('heroNext');
+            const totalSlides = 4;
+            let currentSlide = 0;
+            let slideInterval;
+
+            function goToSlide(index) {
+                if (index < 0) index = totalSlides - 1;
+                if (index >= totalSlides) index = 0;
+                currentSlide = index;
+                heroSlides.style.transform = 'translateX(-' + (currentSlide * 100) + '%)';
+                const dots = heroDots.querySelectorAll('button');
+                dots.forEach(function(dot, i) {
+                    dot.classList.toggle('active', i === currentSlide);
+                });
+            }
+
+            function nextSlide() { goToSlide(currentSlide + 1); }
+            function prevSlide() { goToSlide(currentSlide - 1); }
+
+            function startAutoSlide() {
+                stopAutoSlide();
+                slideInterval = setInterval(nextSlide, 4500);
+            }
+            function stopAutoSlide() {
+                if (slideInterval) { clearInterval(slideInterval);
+                    slideInterval = null; }
+            }
+
+            heroPrev.addEventListener('click', function() { prevSlide();
+                startAutoSlide(); });
+            heroNext.addEventListener('click', function() { nextSlide();
+                startAutoSlide(); });
+
+            heroDots.addEventListener('click', function(e) {
+                const dot = e.target.closest('button');
+                if (!dot) return;
+                const index = parseInt(dot.getAttribute('data-index'), 10);
+                if (!isNaN(index)) { goToSlide(index);
+                    startAutoSlide(); }
+            });
+
+            // 触摸滑动
+            let touchStartX = 0;
+            const heroEl = document.querySelector('.hero');
+            heroEl.addEventListener('touchstart', function(e) {
+                touchStartX = e.changedTouches[0].screenX;
+                stopAutoSlide();
+            }, { passive: true });
+            heroEl.addEventListener('touchend', function(e) {
+                const diff = touchStartX - e.changedTouches[0].screenX;
+                if (Math.abs(diff) > 50) {
+                    diff > 0 ? nextSlide() : prevSlide();
+                }
+                startAutoSlide();
+            }, { passive: true });
+
+            // 键盘导航
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'ArrowLeft') { prevSlide();
+                    startAutoSlide(); }
+                if (e.key === 'ArrowRight') { nextSlide();
+                    startAutoSlide(); }
+            });
+
+            startAutoSlide();
+
+            // ========== 返回顶部 ==========
+            backToTop.addEventListener('click', function() {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // ========== 图片加载兜底 ==========
+            document.querySelectorAll('img').forEach(function(img) {
+                img.addEventListener('error', function() {
+                    if (img.style.display !== 'none') {
+                        img.style.display = 'none';
+                        const parent = img.parentElement;
+                        if (parent && !parent.style.background) {
+                            parent.style.background = 'linear-gradient(135deg, #e8e4db, #d5cfc3)';
+                        }
+                    }
+                });
+            });
+
+            console.log('✅ 上海出版印刷高等专科学校校园展示网站已就绪');
+        })();
+    </script>
+</body>
+</html>
